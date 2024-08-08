@@ -1,4 +1,4 @@
-### 1. Root bone fixes
+# 1. Root bone fixes
 
 By far the biggest compatibility issue between Blender and UE3 is how they handle the Root bone in skeletal meshes.
 
@@ -8,11 +8,11 @@ This patch fixes this, so armatures are imported and exported correctly. This be
 * <u>Import > Armature > UE3 - Import Root as Bone</u>
 * <u>Export > Armature > UE3 - Don't Add Armature Bone</u>
 
-### 2. Animation batch-exporting
+# 2. Animation batch-exporting
 
 Because Unreal has a hard time importing animations of different durations from the same FBX file, this patch allows exporting each animation as its own separate file. This can be found at the bottom of the settings when exporting: <u>Export > UE3 - Batch Export Anims</u>.
 
-### 3. Support for different scaling modes
+# 3. Support for different scaling modes
 
 The only [scale inheritance modes](https://docs.blender.org/manual/en/latest/animation/armatures/bones/properties/relations.html#transformations) that AHiT natively supports for skeletal animations are `Aligned` and `None`. This patch adds rudimentary support for importing and exporting these modes, which allows a way to port AHiT animations that include scaling, into and from Blender, without breaking them.
 
@@ -27,7 +27,7 @@ The only [scale inheritance modes](https://docs.blender.org/manual/en/latest/ani
 > P.S. It's a little less straightforward, but you can also change it later, on the entire armature:
 > TODO: Insert gif that shows how to do it lmao
 
-### 4. Extended animation export features
+# 4. Extended animation export features
 
 * <u>Export > Animation > UE3 - Rest Default Pose</u> : ON by default. This causes the default (current) pose in the FBX file to use the Rest Pose of the armature. If disabled (vanilla), it uses the Current Pose. Enabling fixes a rare bug with AHiT, where animations would've imported with an incorrectly multiplied scale, depending on the playhead's position.
 * <u>Export > Animation > UE3 - Remove prefix from anim names</u> : ON by default. This removes the object prefix from action names, which is normally added by the vanilla FBX add-on.
@@ -35,7 +35,7 @@ The only [scale inheritance modes](https://docs.blender.org/manual/en/latest/ani
 * <u>Export > Animation > UE3 NLA - Modular Anim Support</u> : OFF by default. If disabled (vanilla), NLA is exported on a per-strip basis. If enabled, NLA is exported on a per-track basis, so multiple animations on the same row will be exported, in full, as one single animation. Plus, additive animations placed above will be merged down - rather than being individually exported.
 * <u>Export > Animation > UE3 NLA - Force Export</u> : OFF by default. If disabled (vanilla), NLA tracks which are disabled are skipped during export. If enabled, all NLA tracks will ALWAYS be exported, regardless of their muted state.
 
-### 5. Other small additions
+# 5. Other small additions
 
 * <u>Import > Animation > UE3 - FPS import rule</u> : Some files may have a missing/faulty FPS value (AHiT does this, for example), so this setting lets you customize when FPS gets imported (if found, or never).
 * <u>Export > Armature > UE3 - Matrix Double Precision</u> : **EXPERIMENTAL - Use with caution!** Sometimes, bone rotations exported from Blender may import incorrectly in other apps, but still look correct when imported back into Blender. This bug is presumably due to accuracy issues, so this setting exists to rebuild bone matrices using double precision.
