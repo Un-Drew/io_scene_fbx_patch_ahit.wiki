@@ -2,9 +2,9 @@
 
 By far the biggest compatibility issue between Blender and UE3 is how they handle the Root bone in skeletal meshes.
 
-Normally, porting a model from Unreal to Blender causes the root bone to be imported as the armature itself, rather than a bone in the armature. Symetrically, porting it back will turn the armature into an extra root bone. This makes it nearly impossible to create models and animations for an existing skeletal structure, without using additional tools.
+Normally, porting a model from Unreal to Blender causes the root bone to be imported as the armature itself, rather than a bone in the armature. Symmetrically, porting it back would turn the armature into an extra root bone. This makes it nearly impossible to create models and animations for an existing skeletal structure, without using additional tools.
 
-This patch fixes this, so armatures are imported and exported correctly. This behaviour can be toggled, too:
+This patch fixes this, so armatures are imported and exported correctly. This behavior can be toggled, too:
 * <u>Import > Armature > UE3 - Import Root as Bone</u>
 * <u>Export > Armature > UE3 - Don't Add Armature Bone</u>
 
