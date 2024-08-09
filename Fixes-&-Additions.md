@@ -25,7 +25,8 @@ The only [scale inheritance modes](https://docs.blender.org/manual/en/latest/ani
 > As a consequence of this change, all AHiT skeletons are imported using the `Aligned` mode by default. It's important to note that this mode is fundamentally different from the default `Full` mode, so, if undesired, this be disabled through a setting: <u>Import > Armature > UE3 - Import Scale Inheritance</u>.
 >
 > P.S. It's a little less straightforward, but you can also change it later, on the entire armature:
-> TODO: Insert gif that shows how to do it lmao
+> 
+> https://github.com/user-attachments/assets/70eb488c-6e58-4e3b-8656-58b8fbfa42a3
 
 # 4. NLA - Modular animation support
 
