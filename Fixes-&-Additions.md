@@ -27,15 +27,22 @@ The only [scale inheritance modes](https://docs.blender.org/manual/en/latest/ani
 > P.S. It's a little less straightforward, but you can also change it later, on the entire armature:
 > TODO: Insert gif that shows how to do it lmao
 
-# 4. Extended animation export features
+# 4. NLA - Modular animation support
 
-* <u>Export > Animation > UE3 - Rest Default Pose</u> : ON by default. This causes the default (current) pose in the FBX file to use the Rest Pose of the armature. If disabled (vanilla), it uses the Current Pose. Enabling fixes a rare bug with AHiT, where animations would've imported with an incorrectly multiplied scale, depending on the playhead's position.
-* <u>Export > Animation > UE3 - Remove prefix from anim names</u> : ON by default. This removes the object prefix from action names, which is normally added by the vanilla FBX add-on.
-* <u>Export > Animation > UE3 NLA - Only Animate Owner</u> : ON by default. If disabled (vanilla), NLA animations will bake the entire exported scene - even unrelated objects, which is unnecessary. If enabled, these animations will only track their owner object.
-* <u>Export > Animation > UE3 NLA - Modular Anim Support</u> : OFF by default. If disabled (vanilla), NLA is exported on a per-strip basis. If enabled, NLA is exported on a per-track basis, so multiple animations on the same row will be exported, in full, as one single animation. Plus, additive animations placed above will be merged down - rather than being individually exported.
-* <u>Export > Animation > UE3 NLA - Force Export</u> : OFF by default. If disabled (vanilla), NLA tracks which are disabled are skipped during export. If enabled, all NLA tracks will ALWAYS be exported, regardless of their muted state.
+In the vanilla exporter, when exporting NLA, each animation is exported on a per-**strip** basis.
 
-# 5. Other small additions
+This patch introduces a new setting, <u>Export > Animation > UE3 NLA - Modular Anim Support</u>, which instead causes animations to be exported on a per-**track** basis. This means that multiple strips placed on the same row will be grouped together and exported, in full, as one single animation.
+
+Moreover, any additive animations placed above will be merged into the animation below them, so any layered animations won't have to be manually baked before each export.
+
+# 5. Extended animation export features
+
+* <u>Export > Animation > UE3 NLA - Force Export</u> : **OFF by default.** If disabled (vanilla), NLA tracks which are disabled are skipped during export. If enabled, all NLA tracks will ALWAYS be exported, regardless of their muted state.
+* <u>Export > Animation > UE3 NLA - Only Animate Owner</u> : **ON by default.** If disabled (vanilla), NLA animations will bake the entire exported scene - even unrelated objects, which is unnecessary. If enabled, these animations will only track their owner object.
+* <u>Export > Animation > UE3 - Rest Default Pose</u> : **ON by default.** This causes the default (current) pose in the FBX file to use the Rest Pose of the armature. If disabled (vanilla), it uses the Current Pose. Enabling fixes a rare bug with AHiT, where animations would've imported with an incorrectly multiplied scale, depending on the playhead's position.
+* <u>Export > Animation > UE3 - Remove prefix from anim names</u> : **ON by default.** This removes the object prefix from action names, which is normally added by the vanilla FBX add-on.
+
+# 6. Other small additions
 
 * <u>Import > Animation > UE3 - FPS import rule</u> : Some files may have a missing/faulty FPS value (AHiT does this, for example), so this setting lets you customize when FPS gets imported (if found, or never).
 * <u>Export > Armature > UE3 - Matrix Double Precision</u> : **EXPERIMENTAL - Use with caution!** Sometimes, bone rotations exported from Blender may import incorrectly in other apps, but still look correct when imported back into Blender. This bug is presumably due to accuracy issues, so this setting exists to rebuild bone matrices using double precision.
