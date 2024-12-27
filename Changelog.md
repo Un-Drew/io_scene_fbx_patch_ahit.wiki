@@ -1,5 +1,12 @@
 # GitHub versions
 
+## v4.3.1
+
+* Fixed an oversight when having Local Location and/or Relative Rotation disabled on bones with a special Scale Inheritance. This would cause incorrect transforms, as if the settings were enabled.
+* Renamed Import and Export buttons, so, when using drag-n-drop, the patched add-on can be differentiated from the vanilla one.
+* New setting: <ins>Import > Animation > UE3 - Set action domains</ins> - Controls whether imported actions should be locked to the appropriate ID (object data) type. This can help you avoid assigning (and irreversibly locking) actions to the wrong type later down the line.
+* New setting: <ins>Import > Armature > UE3 - Connect Children</ins> - Allows toggling whether the add-on should try to connect child bones to the parent on import.
+
 ## v4.2.0
 
 * Turned the patch into a separate add-on, so replacing the original add-on's files is no longer necessary! This also means that this patch gets its own Import/Export options, rather than replacing the original ones.

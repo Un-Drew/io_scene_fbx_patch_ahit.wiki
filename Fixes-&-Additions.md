@@ -46,4 +46,6 @@ Moreover, any additive animations placed above will be merged into the animation
 # 6. Other small additions
 
 * <u>Import > Animation > UE3 - FPS import rule</u> : Some files may have a missing/faulty FPS value (AHiT does this, for example), so this setting lets you customize when FPS gets imported (if found, or never).
+* <u>Import > Animation > UE3 - Set action domains</u> : **ON by default.** Blender supports a bunch of action types, for Objects, Shape Keys, Camera datas, etc., and each action is exclusive to one type. This new setting controls whether imported actions should be locked to the appropriate data type. This can help you avoid assigning (and irreversibly locking) actions to the wrong type later down the line.
+* <u>Import > Armature > UE3 - Connect Children</u> : **OFF by default.** Allows toggling whether the add-on should try to connect child bones to the parent on import. The vanilla add-on always does this, but it can break translation animation.
 * <u>Export > Armature > UE3 - Matrix Double Precision</u> : **EXPERIMENTAL - Use with caution!** Sometimes, bone rotations exported from Blender may import incorrectly in other apps, but still look correct when imported back into Blender. This bug is presumably due to accuracy issues, so this setting exists to rebuild bone matrices using double precision.
