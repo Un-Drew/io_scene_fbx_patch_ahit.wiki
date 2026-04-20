@@ -52,3 +52,4 @@ Note, however, that these modes are fundamentally different from each other: **'
 * `Import > Armature > UE3 - Connect Children` = Allows toggling whether the add-on should ever try to connect child bones to the parent on import. Enabling this (restoring vanilla behaviour) may break location animation, so it's recommended to keep disabled.
 
 * `Export > Armature > UE3 - Matrix Double Precision` = **EXPERIMENTAL - Use with caution!** Sometimes, bone rotations exported from Blender may import incorrectly in other apps, but still look correct when imported back into Blender. This bug is presumably due to accuracy issues, so this setting exists to rebuild bone matrices using double precision.
+
