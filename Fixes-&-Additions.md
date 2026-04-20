@@ -20,6 +20,7 @@ In Blender, a bone's [**Inherit Scale**](https://docs.blender.org/manual/en/late
 
 The official add-on only supports **'Full'**, but AHiT only supports **'Aligned'**, **'Average'** or **'None'**. As such, this patch adds rudimentary support for importing and exporting Inherit Scale:
 * `Import > Armature > UE3 - Import Scale Inheritance`
+* `Export > Armature > UE3 - Export Scale Inheritance`
 
 This patch also adds an option to automatically convert a skeleton and its animations to **'Aligned'**:
 * `Export > Armature > UE3 - Force Aligned Scaling`
