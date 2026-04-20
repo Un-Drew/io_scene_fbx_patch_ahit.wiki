@@ -1,5 +1,12 @@
 # GitHub versions
 
+## v5.1.0
+
+* The patch is now based on [**io_scene_fbx_compat**](https://github.com/Un-Drew/io_scene_fbx_compat), making it backwards-compatible with all Blender releases from **2.81 to 5.1** (now it's a single .zip file). Existing functionality should be unchanged (except the changes below).
+* New setting: `Export > Armature > UE3 - Force Aligned Scaling`. This converts any use of the **'Full'** Inherit Scale mode to **'Aligned'**, while trying to preserve the scale anim as much as possible. It's not 100% accurate, but it makes **'Full'** scale anims look less broken in AHiT.
+* Added support for the **'Average'** Inherit Scale mode.
+* Exporting armatures and animations with mixed Inherit Scale is now a bit more accurate (e.g. **'None'** parented to **'Aligned'**).
+
 ## v4.3.1
 
 * Fixed an oversight when having Local Location and/or Relative Rotation disabled on bones with a special Scale Inheritance. This would cause incorrect transforms, as if the settings were enabled.
