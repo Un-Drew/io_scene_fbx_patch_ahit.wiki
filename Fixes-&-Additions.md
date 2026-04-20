@@ -18,15 +18,18 @@ In Blender, a bone's [**Inherit Scale**](https://docs.blender.org/manual/en/late
 * **'Aligned'** copies the parent's scale to its own axes, always applying parent X scale over child X scale, and so on.
 * **'None'** ignores all parent scaling.
 
-The official add-on only supports **'Full'**, but AHiT only supports **'Aligned'**. As such, this patch adds rudimentary support for importing and exporting Inherit Scale:
+The official add-on only supports **'Full'**, but AHiT only supports **'Aligned'**, **'Average'** or **'None'**. As such, this patch adds rudimentary support for importing and exporting Inherit Scale:
 * `Import > Armature > UE3 - Import Scale Inheritance`
 
-This patch also adds an option to automatically convert a skeleton and its animations from **'Full'** to **'Aligned'**:
+This patch also adds an option to automatically convert a skeleton and its animations to **'Aligned'**:
 * `Export > Armature > UE3 - Force Aligned Scaling`
 
-Note, however, that these modes are fundamentally different from each other: **'Full'** can easily inherit shear from its parent, while **'Aligned'** can't have any. It means that this conversion will never be 100% accurate, but will usually look less broken. Here's an extreme example:
+Note, however, that **'Full'** is fundamentally different from other modes: it can easily inherit shear from its parent, while **'Aligned'** and **'None'** can't have any. It means that using `UE3 - Force Aligned Scaling` will never be 100% accurate with **'Full'**, but will usually look less broken. Here's an extreme example:
 
 <img width="1950" alt="An extreme example of Force Aligned Scaling" src="https://github.com/user-attachments/assets/372a32f5-7510-4810-bea3-fad7ce2979a9" />
+
+> [!NOTE]
+> Alternatively, if you care about accuracy, you can manually use one of AHiT's supported modes (**'Aligned'**, **'Average'**, **'None'**), and make your animation with it in mind. Though, these modes are usually harder to work with.
 
 # 4. Extended animation export features
 
