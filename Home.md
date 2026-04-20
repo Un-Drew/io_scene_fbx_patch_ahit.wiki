@@ -1,4 +1,4 @@
-Welcome to the wiki for this modification of Blender's FBX add-on!
+Welcome to the wiki for this patch for Blender's FBX add-on!
 
 This modification introduces new features and changes to the original FBX IO add-on, aiming to fix some compatibility issues with A Hat in Time.
 
